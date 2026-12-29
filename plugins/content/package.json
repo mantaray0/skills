@@ -1,6 +1,6 @@
 {
   "name": "@mantaray0/content",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Rules and checks for text people read: wording, interface copy, AI patterns (plugin)",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@mantaray0/dev",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Rules for writing code with Claude Code: comments, naming, tests, security, review (plugin)",
   "license": "MIT",

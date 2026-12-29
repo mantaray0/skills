@@ -11,7 +11,7 @@
       "name": "crew",
       "source": "./plugins/crew",
       "description": "Planning state for Claude Code: .planning/ across sessions, one fresh executor per phase",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Daniel Baumert"
       }
@@ -20,7 +20,7 @@
       "name": "dev",
       "source": "./plugins/dev",
       "description": "Rules for writing code: comments that give a reason, naming, tests that can fail, security, review with fresh context",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "author": {
         "name": "Daniel Baumert"
       }
@@ -29,7 +29,7 @@
       "name": "content",
       "source": "./plugins/content",
       "description": "Text people read: plain wording, interface copy, and removing the patterns that give away AI text, in German and English",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "author": {
         "name": "Daniel Baumert"
       }
