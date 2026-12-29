@@ -1,6 +1,6 @@
 # crew
 
-[![CI](https://github.com/mantaray0/zero-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/mantaray0/zero-skills/actions/workflows/ci.yml)
+[![CI](https://github.com/mantaray0/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/mantaray0/skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](https://www.claude.com/product/claude-code)
 
@@ -14,7 +14,7 @@ No CLI, no build, nothing to install besides the plugin.
 ## Install
 
 ```
-/plugin marketplace add mantaray0/zero-skills
+/plugin marketplace add mantaray0/skills
 /plugin install crew@mantaray0
 ```
 

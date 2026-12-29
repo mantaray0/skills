@@ -1,4 +1,4 @@
-# zero-skills
+# skills
 
 mantaray0's Claude Code plugins. The repository is the marketplace `mantaray0`; every plugin lives in
 its own folder under `plugins/` and is installed, versioned and released on its own.

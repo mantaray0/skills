@@ -5,7 +5,7 @@
 Please **do not** open a public issue for security problems.
 
 Report vulnerabilities privately via this repository's
-**[GitHub Security Advisories](https://github.com/mantaray0/zero-skills/security/advisories/new)**
+**[GitHub Security Advisories](https://github.com/mantaray0/skills/security/advisories/new)**
 ("Report a vulnerability"). We'll acknowledge your report, investigate, and keep you updated on
 the fix and disclosure timeline.
 

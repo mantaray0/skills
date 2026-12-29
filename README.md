@@ -1,6 +1,6 @@
-# zero-skills
+# skills
 
-[![CI](https://github.com/mantaray0/zero-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/mantaray0/zero-skills/actions/workflows/ci.yml)
+[![CI](https://github.com/mantaray0/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/mantaray0/skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Plugins for **Claude Code**. Install the ones you need; each works without the others.
@@ -12,7 +12,7 @@ Plugins for **Claude Code**. Install the ones you need; each works without the o
 ## Install
 
 ```
-/plugin marketplace add mantaray0/zero-skills
+/plugin marketplace add mantaray0/skills
 /plugin install crew@mantaray0
 ```
 

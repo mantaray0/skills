@@ -7,7 +7,7 @@
   "author": "Daniel Baumert",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mantaray0/zero-skills.git",
+    "url": "git+https://github.com/mantaray0/skills.git",
     "directory": "plugins/crew"
   }
 }
