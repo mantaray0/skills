@@ -1,29 +1,19 @@
 {
-  "name": "@mantaray0/crew",
-  "version": "1.0.0",
+  "name": "zero-skills",
   "private": true,
   "packageManager": "pnpm@11.6.0",
-  "description": "Planning state for Claude Code: .planning/ across sessions, one fresh executor per phase (plugin)",
+  "description": "mantaray0's Claude Code plugins",
   "type": "module",
   "license": "MIT",
   "author": "Daniel Baumert",
-  "homepage": "https://github.com/mantaray0/crew#readme",
+  "homepage": "https://github.com/mantaray0/zero-skills#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mantaray0/crew.git"
+    "url": "git+https://github.com/mantaray0/zero-skills.git"
   },
-  "bugs": {
-    "url": "https://github.com/mantaray0/crew/issues"
-  },
-  "keywords": [
-    "claude-code",
-    "claude-code-plugin",
-    "agent-harness",
-    "workflow",
-    "ai"
-  ],
   "scripts": {
-    "test": "node --test scripts/session-start.test.mjs scripts/prune-config.test.mjs",
+    "check": "node scripts/validate-plugins.mjs && pnpm test",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-version.mjs"
   },
@@ -32,6 +22,6 @@
     "@changesets/cli": "^2.27.9"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

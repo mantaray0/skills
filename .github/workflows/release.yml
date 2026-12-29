@@ -50,35 +50,41 @@ jobs:
           fi
           git fetch --depth=1 origin changeset-release/main
           git checkout -q "${SHA}"
-          if node scripts/validate-plugin.mjs; then STATE=success; else STATE=failure; fi
+          if node scripts/validate-plugins.mjs; then STATE=success; else STATE=failure; fi
           gh api "repos/${REPO}/statuses/${SHA}" \
             -f state="${STATE}" \
             -f context=validate \
             -f description="plugin structure (version PR, auto)" >/dev/null
           echo "Posted validate=${STATE} for ${SHA}"
 
-  # Tags + creates a GitHub Release as x.x.x (no npm publish — distribution is the
-  # plugin marketplace) once package.json holds a version that has not been tagged yet.
+  # Tags each plugin as <name>--v<version>, the form `claude plugin tag` uses, and creates a
+  # GitHub Release per tag. Plugins release on their own, so one bare version number would clash.
+  # No npm publish: distribution is the plugin marketplace.
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Tag + GitHub Release if version is new
+      - name: Tag + GitHub Release for every new plugin version
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          VERSION="$(node -p "require('./package.json').version")"
           if find .changeset -name '*.md' ! -name 'README.md' | grep -q .; then
-            echo "Unconsumed changesets present — version PR pending. Skipping release."
+            echo "Unconsumed changesets present, version PR pending. Skipping release."
             exit 0
           fi
-          if git rev-parse -q --verify "refs/tags/${VERSION}" >/dev/null; then
-            echo "Tag ${VERSION} already exists. Nothing to release."
-            exit 0
-          fi
-          git tag "${VERSION}"
-          git push origin "${VERSION}"
-          gh release create "${VERSION}" --title "${VERSION}" --notes "See CHANGELOG.md for details."
+          for DIR in plugins/*/; do
+            NAME="$(node -p "require('./${DIR}.claude-plugin/plugin.json').name")"
+            VERSION="$(node -p "require('./${DIR}package.json').version")"
+            TAG="${NAME}--v${VERSION}"
+            if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+              echo "${TAG} already exists."
+              continue
+            fi
+            git tag "${TAG}"
+            git push origin "${TAG}"
+            gh release create "${TAG}" --title "${NAME} ${VERSION}" \
+              --notes "See [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/${TAG}/${DIR}CHANGELOG.md)."
+          done

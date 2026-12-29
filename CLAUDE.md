@@ -1,3 +1,16 @@
+# zero-skills
+
+mantaray0's Claude Code plugins. The repository is the marketplace `mantaray0`; every plugin lives in
+its own folder under `plugins/` and is installed, versioned and released on its own.
+
+- `plugins/<name>/` is what users get. Claude Code installs only that folder, so nothing in it may
+  point outside it, and each has its own `LICENSE`, `README.md` and `package.json`.
+- `scripts/validate-plugins.mjs` checks every plugin (manifest, versions, references, word budget),
+  `scripts/sync-version.mjs` copies versions into the manifests, `tests/<name>/` holds the tests.
+- `pnpm check` runs both. Changes to `main` go through a pull request; `validate` must pass.
+- Releases run through Changesets, one changeset per plugin touched. Never bump a version by hand.
+- Instruction text states only what changes the model's behavior, in American English.
+
 # crew
 
 `@mantaray0/crew` — a small planning plugin for Claude Code. crew keeps project state across
@@ -9,8 +22,7 @@ sessions in a committed `.planning/` directory and runs each phase of the plan i
 This repo wears two hats at once, which is the usual source of confusion. Always be explicit
 about which one you're touching:
 
-- **The plugin (the product we ship).** `commands/`, `agents/`, `skills/`, `hooks/`, `scripts/`,
-  `.claude-plugin/`, `README.md`. English, committed, released via Changesets. Editing these
+- **The plugin (the product we ship).** everything in `plugins/crew/`. English, committed, released via Changesets. Editing these
   **changes crew itself** — it is the deliverable.
 - **The planning state (how we organize building it — crew dogfooding itself).** `.planning/`
   (PROJECT, ROADMAP, LOG, backlog, `plans/`, `archive/`). German (`language.files: de`),
@@ -27,12 +39,14 @@ A **milestone / phase / plan** always lives in the *planning state* and is *abou
 |---|---|
 | Kind | Claude Code plugin |
 | Language | Markdown (commands, agent, skills) + JavaScript (ESM, `.mjs` scripts) |
-| Runtime | Node ≥ 18 |
+| Runtime | Node ≥ 18 for the hooks, ≥ 22 for this repository |
 | Package manager | pnpm |
 | Release | Changesets |
 | CI | GitHub Actions |
 
 ## Architecture
+
+Paths are relative to `plugins/crew/`.
 
 - **`commands/`** — the eight `/crew:*` commands: init, brief, plan, adjust, backlog, execute, status, resume.
 - **`agents/executor.md`** — the only agent: one phase per fresh context (implement → checks →
@@ -42,7 +56,6 @@ A **milestone / phase / plan** always lives in the *planning state* and is *abou
 - **`skills/roast-me`** — the questioning `/crew:brief` runs, in rounds with recommended answers.
 - **`hooks/`** — SessionStart cleans stale config (`prune-config.mjs`), then prints the active
   milestone and next phase (a few lines).
-- **`scripts/`** — `validate-plugin.mjs` (CI), `*.test.mjs` (hook and config cleanup), `sync-version.mjs` (release).
 
 ### Guiding decisions (the *why*)
 
@@ -61,7 +74,7 @@ A **milestone / phase / plan** always lives in the *planning state* and is *abou
 - **Read old state tolerantly.** Real projects differ in heading style, id depth, backlog and
   archive layout. Commands read what is there and never migrate it; config is the one exception.
 - **Write only what changes behavior.** Instruction text was cut from 28,922 words (0.23.0) to under
-  a quarter; `validate-plugin.mjs` enforces the budget.
+  a quarter; `validate-plugins.mjs` enforces the budget.
 
 ## Constraints / conventions
 
@@ -70,7 +83,7 @@ A **milestone / phase / plan** always lives in the *planning state* and is *abou
 - **Releases run through Changesets** — never bump versions by hand; `pnpm version` syncs the plugin
   manifest via `scripts/sync-version.mjs`.
 - **Markdown-first** — new capabilities are commands/skills, not compiled code.
-- **No internal planning identifiers in shipped content.** `commands/`/`agents/`/`skills/`/`hooks/`/`README.md`/`.claude-plugin/` must never name crew's internal milestone/phase numbers (`M8`, `1.2`) or `.planning` slugs. Enforced by `scripts/validate-plugin.mjs` (check 5, run in CI).
+- **No internal planning identifiers in shipped content.** `commands/`/`agents/`/`skills/`/`hooks/`/`README.md`/`.claude-plugin/` must never name crew's internal milestone/phase numbers (`M8`, `1.2`) or `.planning` slugs. Enforced by `scripts/validate-plugins.mjs` (run in CI).
 - **Testing:** `pnpm test` covers the SessionStart hook and the config cleanup (tests run with a
-  temporary `HOME`, never the real `~/.claude/crew`); `node scripts/validate-plugin.mjs` and
+  temporary `HOME`, never the real `~/.claude/crew`); `node scripts/validate-plugins.mjs` and
   `claude plugin validate .` cover structure.

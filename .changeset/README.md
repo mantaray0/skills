@@ -8,7 +8,7 @@ Add a changeset for any user-facing change:
 pnpm changeset
 ```
 
-Pick the bump (`patch` / `minor` / `major`) and write a short summary. On merge to `main`,
-CI opens a **"version packages"** PR that bumps the version (`x.x.x`, no `v` prefix) and updates
-`CHANGELOG.md`. Merging that PR publishes `@mantaray0/crew` to npm and creates a GitHub Release
-tagged `x.x.x`.
+Pick the plugin and the bump (`patch` / `minor` / `major`) and write a short summary. On merge to
+`main`, CI opens a **"version packages"** PR that bumps the version of each named plugin and updates
+its `CHANGELOG.md`. Merging that PR tags each new version as `<plugin>--v<version>` and creates a
+GitHub Release for it. Nothing is published to npm.

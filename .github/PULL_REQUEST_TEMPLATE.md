@@ -12,8 +12,7 @@
 
 ## Checklist
 
-- [ ] `node scripts/validate-plugin.mjs` passes
+- [ ] `pnpm check` passes
 - [ ] Frontmatter present on any new command/agent/skill
-- [ ] Content stays process/management-focused (not technology-specific)
 - [ ] Added a changeset (`pnpm changeset`) for user-facing changes
 - [ ] No references to other harnesses' names/branding
