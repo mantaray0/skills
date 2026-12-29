@@ -9,6 +9,7 @@ Plugins for **Claude Code**. Install the ones you need; each works without the o
 |---|---|
 | [`crew`](plugins/crew) | Keeps a project's plan in `.planning/` across sessions and runs each phase in a fresh sub-agent |
 | [`dev`](plugins/dev) | Rules for code: comments, naming, tests, security, commits; review with fresh context |
+| [`content`](plugins/content) | Text people read: wording, interface copy, removing AI patterns, in German and English |
 
 ## Install
 
@@ -16,6 +17,7 @@ Plugins for **Claude Code**. Install the ones you need; each works without the o
 /plugin marketplace add mantaray0/skills
 /plugin install crew@mantaray0
 /plugin install dev@mantaray0
+/plugin install content@mantaray0
 ```
 
 ## Contributing
