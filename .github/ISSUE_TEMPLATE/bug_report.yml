@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in crew doesn't work as expected
+description: Something in a plugin doesn't work as expected
 labels: ["bug"]
 body:
   - type: textarea
@@ -7,7 +7,7 @@ body:
     attributes:
       label: What happened?
       description: What did you do, and what went wrong?
-      placeholder: Running /crew:next did X, but I expected Y.
+      placeholder: Running /crew:plan did X, but I expected Y.
     validations:
       required: true
   - type: input
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Command / area
       description: Which command, agent, skill, or hook is involved?
-      placeholder: /crew:dispatch
+      placeholder: /crew:execute
   - type: textarea
     id: repro
     attributes:
@@ -28,8 +28,8 @@ body:
     id: env
     attributes:
       label: Environment
-      description: Claude Code version, OS, crew version/commit
-      placeholder: Claude Code x.y, macOS, crew 0.1.0
+      description: Claude Code version, OS, plugin name and version
+      placeholder: Claude Code x.y, macOS, crew 1.0.1
   - type: textarea
     id: extra
     attributes:

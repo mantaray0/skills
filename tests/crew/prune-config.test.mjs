@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { projectBackupDir, pruneConfig } from "../hooks/scripts/prune-config.mjs";
+import { projectBackupDir, pruneConfig } from "../../plugins/crew/hooks/scripts/prune-config.mjs";
 
-const HOOK = fileURLToPath(new URL("../hooks/scripts/session-start.mjs", import.meta.url));
+const HOOK = fileURLToPath(new URL("../../plugins/crew/hooks/scripts/session-start.mjs", import.meta.url));
 
 // Shapes taken from real 0.2x configs: global defaults, a full inherit form, a minimal form.
 const GLOBAL_0X = {

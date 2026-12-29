@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { render, summarize } from "../hooks/scripts/session-start.mjs";
+import { render, summarize } from "../../plugins/crew/hooks/scripts/session-start.mjs";
 
-const HOOK = fileURLToPath(new URL("../hooks/scripts/session-start.mjs", import.meta.url));
+const HOOK = fileURLToPath(new URL("../../plugins/crew/hooks/scripts/session-start.mjs", import.meta.url));
 
 test("in-progress phase wins, next open phase comes from the same milestone", () => {
   const roadmap = [

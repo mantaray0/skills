@@ -19,10 +19,10 @@ jobs:
           node-version: 22
           # setup-node@v5 enables package-manager caching by default when a
           # packageManager field is present (pnpm@…). This job installs no deps
-          # (it only runs a standalone script), and pnpm is not set up here — so
+          # (it only runs standalone scripts), and pnpm is not set up here — so
           # auto-caching would fail looking for pnpm. Disable it.
           package-manager-cache: false
       - name: Validate plugin structure
-        run: node scripts/validate-plugin.mjs
-      - name: Test the SessionStart hook and config cleanup
-        run: node --test scripts/session-start.test.mjs scripts/prune-config.test.mjs
+        run: node scripts/validate-plugins.mjs
+      - name: Test hooks and scripts
+        run: node --test "tests/**/*.test.mjs"

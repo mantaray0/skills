@@ -1,0 +1,13 @@
+{
+  "name": "@mantaray0/crew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planning state for Claude Code: .planning/ across sessions, one fresh executor per phase (plugin)",
+  "license": "MIT",
+  "author": "Daniel Baumert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mantaray0/zero-skills.git",
+    "directory": "plugins/crew"
+  }
+}
