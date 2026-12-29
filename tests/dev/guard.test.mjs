@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -40,6 +40,7 @@ test("ordinary code, prose and decisions pass", () => {
     ["a.ts", "// Workaround for a WebKit bug: https://bugs.webkit.org/1"],
     ["a.css", "color: #fff;"],
     ["README.md", `Copyright ${ch(0xa9)} 2026, 15${ch(0xa0)}EUR ${ch(0x2192)} done`],
+    ["a.md", `a ${ch(0x2194)}${ch(0xfe0e)} b`],
     ["fa.json", `"${ch(0x645)}${ch(0x6cc)}${ch(0x200c)}${ch(0x62e)}"`],
   ]) {
     assert.equal(findProblem(file, line), null, `${file}: ${line}`);
@@ -49,7 +50,7 @@ test("ordinary code, prose and decisions pass", () => {
 test("emoji and hidden characters are refused in every file", () => {
   for (const code of [0x2705, 0x1f389, 0x2713, 0x2757]) assert.match(findProblem("a.md", `x ${ch(code)}`), /emoji/);
   assert.match(findProblem("a.md", ch(0x26a0) + ch(0xfe0f)), /emoji/);
-  for (const code of [0x200b, 0x200d, 0x202e, 0x2066, 0xfeff, 0xe0041]) {
+  for (const code of [0x200b, 0x200d, 0x202e, 0x2066, 0xfeff, 0xe0041, 0x3164, 0x115f, 0xfe01, 0xe0100, 0xad, 0x2028]) {
     assert.match(findProblem("a.md", `a${ch(code)}b`), /hidden character/, code.toString(16));
   }
 });
@@ -73,6 +74,9 @@ test("the hook blocks with exit code 2 and lets everything pass when it cannot r
   assert.equal(blocked.status, 2);
   assert.match(blocked.stderr, /record it as an issue/);
   assert.equal(run(bad, { DEV_GUARD: "off" }).status, 0);
+  const link = path.join(mkdtempSync(path.join(tmpdir(), "dev-guard-")), "scripts");
+  symlinkSync(path.dirname(HOOK), link);
+  assert.equal(spawnSync("node", [path.join(link, "guard.mjs")], { input: bad }).status, 2, "through a symlink");
   assert.equal(run("not json").status, 0);
   assert.equal(run("{}").status, 0);
 });

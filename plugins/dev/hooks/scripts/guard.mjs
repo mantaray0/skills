@@ -2,7 +2,7 @@
 // PreToolUse hook: refuses new lines that hold an excuse comment, an emoji or a hidden character.
 // Lines that were there before stay editable. Any failure of the hook itself lets the edit pass.
 // Opt out with DEV_GUARD=off.
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,11 +21,12 @@ const EXCUSE = /\b(?:XXX|FIXME|HACK|[Ff]ixme|[Hh]acky|[Hh]ackish)\b/;
 // Text symbols such as (c) and (tm) count as emoji only with the emoji selector after them.
 const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F}|[\u{2713}\u{2714}\u{2717}\u{2718}]/u;
 
-// Zero-width, direction and tag characters. They arrive by copy and paste and can hide logic.
-// Joiners and direction marks are ordinary spelling in some scripts, so there they pass.
+// Characters that render as nothing. They arrive by copy and paste and can hide logic or text.
+// Joiners and direction marks are ordinary spelling in some scripts, and a selector after a symbol
+// only picks its look, so there they pass.
 const JOINING = "\\p{Script=Arabic}\\p{Script=Hebrew}\\p{Script=Devanagari}\\p{Script=Bengali}\\p{Script=Tamil}\\p{Script=Sinhala}";
 const HIDDEN = new RegExp(
-  `(?<![${JOINING}])[\\u{200C}-\\u{200F}]|[\\u{200B}\\u{202A}-\\u{202E}\\u{2060}-\\u{2069}\\u{180E}\\u{FEFF}\\u{E0000}-\\u{E007F}]`,
+  `(?<![${JOINING}])[\\u{200C}-\\u{200F}]|(?<!\\p{Extended_Pictographic})[\\u{FE0E}\\u{FE0F}]|(?![\\u{200C}-\\u{200F}\\u{FE0E}\\u{FE0F}])\\p{Default_Ignorable_Code_Point}|[\\u{2028}\\u{2029}\\u{FFF9}-\\u{FFFB}]`,
   "u",
 );
 
@@ -80,7 +81,7 @@ export function check({ tool_input: input = {} }) {
   return null;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.env.DEV_GUARD !== "off") {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url) && process.env.DEV_GUARD !== "off") {
   let message = null;
   try {
     message = check(JSON.parse(readFileSync(0, "utf8")));
