@@ -11,7 +11,7 @@
       "name": "crew",
       "source": "./plugins/crew",
       "description": "Planning state for Claude Code: .planning/ across sessions, one fresh executor per phase",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Daniel Baumert"
       }

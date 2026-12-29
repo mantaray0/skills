@@ -1,5 +1,11 @@
 # @mantaray0/crew
 
+## 1.0.1
+
+### Patch Changes
+
+- [#45](https://github.com/mantaray0/skills/pull/45) [`bbf8e69`](https://github.com/mantaray0/skills/commit/bbf8e696924f04810ab3c3b4b73dfe364831b853) Thanks [@mantaray0](https://github.com/mantaray0)! - crew now lives in the `mantaray0/skills` repository, next to other plugins. The commands and the plugin id `crew@mantaray0` stay the same, and a marketplace added as `mantaray0/crew` keeps working.
+
 ## 1.0.0
 
 ### Major Changes
