@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -73,4 +73,14 @@ test("the hook is silent outside a crew project and brief inside one", () => {
   assert.match(out, /Next: 1\.1 Start/);
   assert.doesNotMatch(out, /Secret project body/);
   assert.ok(out.split("\n").length <= 5);
+});
+
+test("the hook also runs when the plugin folder is reached through a symlink", () => {
+  const project = mkdtempSync(path.join(tmpdir(), "crew-hook-"));
+  mkdirSync(path.join(project, ".planning"));
+  const link = path.join(mkdtempSync(path.join(tmpdir(), "crew-link-")), "scripts");
+  symlinkSync(path.dirname(HOOK), link);
+  const env = { ...process.env, HOME: mkdtempSync(path.join(tmpdir(), "crew-home-")) };
+  const out = execFileSync("node", [path.join(link, "session-start.mjs")], { cwd: project, encoding: "utf8", env });
+  assert.match(out, /No open phases/);
 });

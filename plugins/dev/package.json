@@ -1,0 +1,13 @@
+{
+  "name": "@mantaray0/dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rules for writing code with Claude Code: comments, naming, tests, security, review (plugin)",
+  "license": "MIT",
+  "author": "Daniel Baumert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mantaray0/skills.git",
+    "directory": "plugins/dev"
+  }
+}

@@ -3,7 +3,7 @@
 // and the next phase from .planning/ROADMAP.md, plus where the state lives. A few lines,
 // never file contents.
 // Opt out with CREW_SESSION_START_CONTEXT=off.
-import { promises as fs } from "node:fs";
+import { promises as fs, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { crewHome, projectBackupDir, pruneFile, retireProjectTypes } from "./prune-config.mjs";
@@ -87,6 +87,6 @@ async function main() {
   process.stdout.write(render(summarize(roadmap)));
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await main();
 }

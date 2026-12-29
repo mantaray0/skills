@@ -8,12 +8,14 @@ Plugins for **Claude Code**. Install the ones you need; each works without the o
 | Plugin | What it does |
 |---|---|
 | [`crew`](plugins/crew) | Keeps a project's plan in `.planning/` across sessions and runs each phase in a fresh sub-agent |
+| [`dev`](plugins/dev) | Rules for code: comments, naming, tests, security, commits; review with fresh context |
 
 ## Install
 
 ```
 /plugin marketplace add mantaray0/skills
 /plugin install crew@mantaray0
+/plugin install dev@mantaray0
 ```
 
 ## Contributing
