@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 
 // Ceilings for the instruction text in words. Raise one deliberately, never as a side effect.
-const WORD_BUDGET = { crew: 7230 };
+const WORD_BUDGET = { crew: 7230, dev: 3400 };
 // Third-party text is kept as published, so house rules and budgets do not apply to it.
 const VENDORED = [];
 // Skills that Claude Code ships itself and a plugin may name.
