@@ -1,15 +1,15 @@
 {
-  "name": "zero-skills",
+  "name": "mantaray0-skills",
   "private": true,
   "packageManager": "pnpm@11.6.0",
   "description": "mantaray0's Claude Code plugins",
   "type": "module",
   "license": "MIT",
   "author": "Daniel Baumert",
-  "homepage": "https://github.com/mantaray0/zero-skills#readme",
+  "homepage": "https://github.com/mantaray0/skills#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mantaray0/zero-skills.git"
+    "url": "git+https://github.com/mantaray0/skills.git"
   },
   "scripts": {
     "check": "node scripts/validate-plugins.mjs && pnpm test",
