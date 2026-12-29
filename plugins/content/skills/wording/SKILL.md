@@ -20,13 +20,13 @@ Settle four things from the task and the project; ask only for what you cannot f
 
 ## Rules
 
-- **Literal verbs.** Name the action: "wird exportiert", "is not exported". A figure of speech makes the reader translate: "kommt mit", "bleibt hier", "comes along", "stays behind", "Who is who".
+- **Name it.** Say what the thing is or what happens to it, with the word of the feature: "Not exported", "12 Aufgaben wurden importiert". Text that paints a scene around it makes the reader translate: "What stays behind", "12 Aufgaben sind drin". Sober and exact; then as short as that allows.
 - **Things do not act like people.** The file contains, the server refuses. Nothing waits, travels, lives somewhere or feels at home.
 - **One thing, one word.** Take the product's term and repeat it. A synonym reads as a second thing.
 - **The point first.** Result, then reason, then detail.
-- **Who does what.** Active voice with a subject: "Wir prüfen die Rechnung", not "Die Prüfung erfolgt".
+- **Who does what.** In prose, active voice with a subject: "Wir prüfen die Rechnung", not "Die Prüfung erfolgt". Where the software acts, the passive is right: "3 Verweise werden nicht exportiert".
 - **Specific over praising.** A number, a name or a step instead of an adjective. "Lieferzeit drei Wochen" says more than "schnell".
-- **Headings are statements.** "Um elf ins Studio, um vier ist der Film fertig" tells more than "Ihr Drehtag". In documentation, name the task: "Move a project".
+- **Headings by place.** On a screen, the name of what is below: "Contents of the file". In documentation, the task: "Move a project". On a website or in an article, a statement: "Um elf ins Studio, um vier ist der Film fertig".
 - **As long as the content needs.** Stop when it is said. No opening that announces, no ending that sums up.
 - **Every claim has a source.** Numbers, customers, results, guarantees and examples come from the material. Where something is missing, write `[missing: what is needed]` in the text and list it for the user. A plausible invention is still an invention.
 - **German:** compounds and verbs that people say. No translated English ("macht Sinn", "am Ende des Tages"), no chains of nouns, real umlauts. Quotation marks are „so“.
@@ -34,7 +34,7 @@ Settle four things from the task and the project; ask only for what you cannot f
 
 ## Interface text
 
-For text on a screen, read [references/interface.md](references/interface.md) first.
+For any text on a screen, labels, headings and descriptions included, read [references/interface.md](references/interface.md) first.
 
 ## Before you hand it over
 

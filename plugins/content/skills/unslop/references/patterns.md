@@ -29,7 +29,7 @@ Each with its replacement. The script finds the word list, dashes, triads and rh
 | nouns instead of verbs: „Die Umsetzung erfolgt durch …“ | who does what |
 | trailing participles: "…, ensuring a smooth start" | a new sentence with a subject, or cut |
 | things that act like people: "your data finds a home", „Aufgaben ziehen um“ | the literal verb |
-| cute pairs: „kommt mit / bleibt hier“, "what stays, what goes" | „wird exportiert / wird nicht exportiert“ |
+| a scene instead of the name: "What stays behind", "Who is who?", „Was mitkommt“, „12 Aufgaben sind drin“ | the thing and the feature's verb: "Not exported", "Assign people", „12 Aufgaben wurden importiert“ |
 
 ## Content
 
