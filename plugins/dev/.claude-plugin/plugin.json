@@ -1,6 +1,6 @@
 {
   "name": "dev",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rules for writing code: comments that give a reason, naming, tests that can fail, security, review with fresh context",
   "author": {
     "name": "Daniel Baumert"

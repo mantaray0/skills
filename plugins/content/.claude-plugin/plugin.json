@@ -1,6 +1,6 @@
 {
   "name": "content",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Text people read: plain wording, interface copy, and removing the patterns that give away AI text, in German and English",
   "author": {
     "name": "Daniel Baumert"

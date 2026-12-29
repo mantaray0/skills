@@ -1,5 +1,11 @@
 # @mantaray0/crew
 
+## 1.0.2
+
+### Patch Changes
+
+- [#48](https://github.com/mantaray0/skills/pull/48) [`b529a55`](https://github.com/mantaray0/skills/commit/b529a559be21101e56fe81ba19ef1017ac450b3d) Thanks [@mantaray0](https://github.com/mantaray0)! - The SessionStart hook also runs when the plugin folder is reached through a symlink. It was silent there before.
+
 ## 1.0.1
 
 ### Patch Changes
