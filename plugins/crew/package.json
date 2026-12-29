@@ -1,6 +1,6 @@
 {
   "name": "@mantaray0/crew",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Planning state for Claude Code: .planning/ across sessions, one fresh executor per phase (plugin)",
   "license": "MIT",
