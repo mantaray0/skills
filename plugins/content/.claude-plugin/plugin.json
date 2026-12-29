@@ -1,0 +1,18 @@
+{
+  "name": "content",
+  "version": "0.0.0",
+  "description": "Text people read: plain wording, interface copy, and removing the patterns that give away AI text, in German and English",
+  "author": {
+    "name": "Daniel Baumert"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/mantaray0/skills/tree/main/plugins/content#readme",
+  "repository": "https://github.com/mantaray0/skills",
+  "keywords": [
+    "claude-code",
+    "writing",
+    "copywriting",
+    "ux-writing",
+    "german"
+  ]
+}

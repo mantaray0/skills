@@ -15,6 +15,8 @@ importers:
         specifier: ^2.27.9
         version: 2.31.0(@types/node@22.19.21)
 
+  plugins/content: {}
+
   plugins/crew: {}
 
   plugins/dev: {}
